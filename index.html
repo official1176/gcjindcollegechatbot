@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbfaf6">
+    <meta name="description" content="Government P.G. College, Jind — admissions, academics, campus life, and student helpdesk information.">
+    <title>Government P.G. College, Jind | College Brain Dashboard</title>
+    <style>
+:root {
+  color-scheme: light;
+  --ink: #263640;
+  --ink-strong: #17334e;
+  --muted: #677984;
+  --paper: #fbfaf6;
+  --surface: #ffffff;
+  --surface-soft: #f4f7f8;
+  --line: #e1e8e9;
+  --blue: #244f72;
+  --blue-dark: #183d5d;
+  --teal: #247d72;
+  --teal-dark: #19665d;
+  --gold: #c59737;
+  --shadow: 0 18px 50px rgba(26, 54, 73, .10);
+  --body-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body-font); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #73b4ab; outline-offset: 3px; }
+.page-shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.section-pad { padding-block: 88px; }
+.skip-link { position: fixed; z-index: 50; top: 12px; left: 12px; padding: 10px 16px; transform: translateY(-150%); border-radius: 8px; background: #fff; color: var(--ink-strong); box-shadow: var(--shadow); }
+.skip-link:focus { transform: translateY(0); }
+
+.utility-bar { background: #183953; color: #e7f0f3; font-size: 11px; }
+.utility-inner { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.utility-separator { margin-inline: 7px; color: #9cc5c4; }
+.utility-links { display: flex; align-items: center; gap: 22px; }
+.utility-links a { color: #edf5f6; transition: color .2s; }
+.utility-links a:hover { color: #f2cf78; }
+.utility-links a span { color: #d8bd74; }
+.site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(218, 228, 228, .9); background: rgba(255, 255, 255, .97); backdrop-filter: blur(14px); }
+.header-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.college-brand { min-width: 0; display: inline-flex; align-items: center; gap: 13px; }
+.college-brand img { width: 62px; height: 58px; object-fit: contain; }
+.brand-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.brand-text strong { color: var(--ink-strong); font-family: Georgia, "Times New Roman", serif; font-size: 18px; letter-spacing: -.25px; }
+.brand-text small { margin-top: 4px; color: #71828a; font-size: 10px; letter-spacing: .18px; }
+.brand-text small span { margin-inline: 4px; color: var(--gold); }
+.primary-nav { display: flex; align-items: center; gap: clamp(18px, 2.8vw, 34px); }
+.primary-nav > a { color: #526774; font-size: 12px; font-weight: 650; transition: color .18s; }
+.primary-nav > a:hover { color: var(--teal); }
+.primary-nav .nav-contact { padding: 11px 16px; border-radius: 7px; background: var(--teal); color: #fff; }
+.primary-nav .nav-contact:hover { background: var(--teal-dark); color: #fff; }
+.menu-toggle { width: 42px; height: 42px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+.menu-toggle span { width: 18px; height: 2px; border-radius: 2px; background: var(--blue); transition: transform .2s, opacity .2s; }
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+.hero-carousel { position: relative; height: min(545px, 61vw); min-height: 450px; overflow: hidden; background: #f2f6f2; color: var(--ink); }
+.slides { position: absolute; inset: 0; }
+.hero-slide { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(110deg, #fbfcf8, #eef3ef); opacity: 0; visibility: hidden; transition: opacity .65s ease, visibility .65s; }
+.hero-slide.is-active { z-index: 1; opacity: 1; visibility: visible; }
+.slide-image { position: absolute; top: 50%; right: max(24px, calc((100vw - 1180px) / 2)); bottom: auto; left: auto; width: auto; height: auto; max-width: min(520px, 48vw); max-height: calc(100% - 92px); border-radius: 12px; object-fit: contain; object-position: center; image-rendering: auto; filter: contrast(1.035) saturate(1.035); box-shadow: 0 14px 34px rgba(37, 63, 66, .12); transform: translateY(-50%) scale(.99); transition: transform 1.1s ease, filter .4s ease; }
+.hero-slide.is-active .slide-image { transform: translateY(-50%) scale(1); }
+.slide-portrait { right: 16%; max-width: min(220px, 25vw); object-position: center 28%; }
+.slide-shade { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 67%; background: linear-gradient(90deg, #fbfcf8 0%, rgba(251, 252, 248, .99) 63%, rgba(251, 252, 248, .83) 82%, rgba(251, 252, 248, 0) 100%); pointer-events: none; }
+.slide-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 58px 103px; }
+.slide-kicker { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; color: #52756f; font-size: 10px; font-weight: 750; letter-spacing: 1.1px; }
+.slide-kicker span { width: 8px; height: 8px; border-radius: 50%; background: #e5c471; box-shadow: 0 0 0 4px rgba(229, 196, 113, .18); }
+.slide-content h1, .slide-content h2 { max-width: 610px; margin: 0; color: var(--ink-strong); font-family: Georgia, "Times New Roman", serif; font-size: clamp(43px, 5.1vw, 64px); font-weight: 500; letter-spacing: -1.6px; line-height: 1.08; text-wrap: balance; }
+.slide-content h1 em, .slide-content h2 em { color: var(--teal); font-style: normal; }
+.slide-content > p:not(.slide-kicker) { max-width: 510px; margin: 18px 0 0; color: #5c7279; font-size: 14px; line-height: 1.8; }
+.slide-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
+.button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 700; transition: transform .18s, background .18s, border-color .18s, box-shadow .18s; cursor: pointer; }
+.button:hover { transform: translateY(-2px); }
+.button-white { background: var(--teal); color: #fff; box-shadow: 0 7px 19px rgba(35, 105, 91, .16); }
+.button-white:hover { background: var(--teal-dark); }
+.button-glass { border-color: #cbd9d5; background: rgba(255, 255, 255, .7); color: #42606a; }
+.button-glass:hover { border-color: #9ebbb3; background: #fff; }
+.carousel-footer { position: absolute; z-index: 5; right: 0; bottom: 15px; left: 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #506b70; }
+.carousel-caption { min-width: 0; display: flex; align-items: center; gap: 10px; color: #61787b; font-size: 10px; }
+.caption-line { width: 26px; height: 1px; flex: 0 0 auto; background: #e7ca7a; }
+.carousel-controls { display: flex; align-items: center; gap: 9px; }
+.carousel-arrow, .carousel-pause { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #ccd9d5; border-radius: 50%; background: rgba(255, 255, 255, .83); color: #45646a; cursor: pointer; transition: background .18s, transform .18s; }
+.carousel-arrow:hover, .carousel-pause:hover { transform: translateY(-1px); background: #fff; }
+.carousel-pause { width: 30px; height: 30px; margin-left: 1px; font-size: 11px; }
+.carousel-dots { display: flex; align-items: center; gap: 6px; margin-inline: 3px; }
+.carousel-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #b9c9c4; cursor: pointer; transition: width .2s, background .2s; }
+.carousel-dot.is-active { width: 24px; background: var(--teal); }
+
+.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; color: var(--teal); font-size: 10px; font-weight: 750; letter-spacing: 1.05px; }
+.eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.intro-section { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 80px; }
+.intro-copy h2, .section-heading h2, .chat-intro h2, .contact-copy h2 { margin: 0; color: var(--ink-strong); font-family: Georgia, "Times New Roman", serif; font-size: clamp(35px, 4vw, 47px); font-weight: 500; letter-spacing: -1px; line-height: 1.17; }
+.intro-copy h2 em, .section-heading h2 em, .chat-intro h2 em, .contact-copy h2 em { color: var(--teal); font-style: normal; }
+.intro-copy > p:not(.eyebrow) { max-width: 540px; margin: 20px 0 17px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--teal-dark); font-size: 12px; font-weight: 700; }
+.text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.college-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; border: 1px solid #e6ebea; border-radius: 13px; background: #fff; box-shadow: 0 12px 38px rgba(24, 50, 66, .06); }
+.fact-card { min-height: 105px; display: flex; flex-direction: column; justify-content: center; padding: 16px; border-radius: 9px; background: #f3f7f5; }
+.fact-number { color: var(--blue); font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1; }
+.fact-label { margin-top: 8px; color: #70808a; font-size: 11px; }
+.fact-wide { min-height: 82px; grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 12px; background: #eef5f4; }
+.fact-icon { width: 35px; height: 35px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #dbece8; color: var(--teal); font-size: 19px; }
+.fact-wide strong, .fact-wide small { display: block; }
+.fact-wide strong { color: var(--ink-strong); font-size: 11px; }
+.fact-wide small { margin-top: 3px; color: var(--muted); font-size: 10px; }
+.fact-source { grid-column: 1 / -1; margin: 0 3px; color: #86939a; font-size: 9px; }
+.fact-source a, .contact-source a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 2px; }
+
+.helpdesk-section { background: #f2f6f5; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 30px; }
+.section-heading > p { max-width: 350px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.helpdesk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.help-card { position: relative; min-height: 182px; display: flex; flex-direction: column; align-items: flex-start; padding: 19px; border: 1px solid #e1e8e6; border-radius: 11px; background: #fff; text-align: left; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.help-card:hover { transform: translateY(-3px); border-color: #b6d3cd; box-shadow: 0 14px 30px rgba(31, 69, 69, .08); }
+.help-icon { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 9px; font-size: 10px; font-weight: 800; }
+.icon-blue { background: #e6f0f6; color: #376989; }
+.icon-green { background: #e4f2ec; color: #3c8064; }
+.icon-gold { background: #faf1de; color: #9f7a2f; }
+.icon-lilac { background: #efebf7; color: #76618f; }
+.icon-coral { background: #faece6; color: #a6654b; }
+.icon-ink { background: #e8edf0; color: #496271; }
+.help-card-title { padding-right: 8px; color: var(--ink-strong); font-size: 12px; font-weight: 750; }
+.help-card-copy { max-width: 215px; margin-top: 6px; color: #73828a; font-size: 10px; line-height: 1.65; }
+.help-arrow { position: absolute; right: 16px; bottom: 16px; color: #8da79f; font-size: 15px; transition: transform .18s, color .18s; }
+.help-card:hover .help-arrow { transform: translate(2px, -2px); color: var(--teal); }
+
+.chat-section { background: #eaf2f1; }
+.chat-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 70px; }
+.chat-intro h2 { font-size: clamp(36px, 4vw, 48px); }
+.chat-intro > p:not(.eyebrow) { max-width: 410px; margin: 17px 0 22px; color: #667b81; font-size: 13px; line-height: 1.9; }
+.chat-quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-quick-links span { padding: 7px 11px; border: 1px solid #d0dfdc; border-radius: 99px; background: rgba(255, 255, 255, .58); color: #5d7878; font-size: 9px; }
+.chat-card { min-width: 0; overflow: hidden; border: 1px solid #dce6e4; border-radius: 14px; background: #fff; box-shadow: 0 18px 48px rgba(25, 62, 69, .11); }
+.chat-header { min-height: 69px; display: flex; align-items: center; gap: 11px; padding: 11px 17px; border-bottom: 1px solid #edf1ef; }
+.chat-logo { width: 38px; height: 38px; display: grid; place-items: center; overflow: hidden; border-radius: 9px; background: #fff; }
+.chat-logo img { width: 36px; height: 36px; object-fit: contain; }
+.chat-person { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.35; }
+.chat-person strong { color: var(--ink-strong); font-size: 12px; }
+.chat-person small { margin-top: 4px; color: #809089; font-size: 9px; }
+.chat-person small i { width: 6px; height: 6px; display: inline-block; margin-right: 5px; border-radius: 50%; background: #4bad79; box-shadow: 0 0 0 3px #e7f3ea; }
+.chat-reset { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 8px; background: #f1f5f3; color: #627a70; font-size: 21px; cursor: pointer; transition: background .18s, color .18s; }
+.chat-reset:hover { background: #e3efea; color: var(--teal-dark); }
+.chat-messages { min-height: 228px; max-height: 305px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; padding: 17px; scrollbar-color: #d2e0dc transparent; scrollbar-width: thin; }
+.message-row { display: flex; align-items: flex-end; gap: 8px; animation: message-in .24s ease both; }
+.message-row.user-row { justify-content: flex-end; }
+.message-avatar { width: 27px; height: 27px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 8px; background: #e6f1ed; color: #387c67; font-size: 8px; font-weight: 800; }
+.message-stack { max-width: min(88%, 390px); }
+.user-row .message-stack { display: flex; flex-direction: column; align-items: flex-end; }
+.message-sender { display: block; margin-bottom: 5px; color: #6d8178; font-size: 8px; }
+.message-sender span { color: #9aa7a1; }
+.message-bubble { padding: 10px 12px; border: 1px solid #e7eeeb; border-radius: 4px 12px 12px 12px; background: #f4f7f5; color: #394c48; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+.user-row .message-bubble { border-color: #247d72; border-radius: 12px 4px 12px 12px; background: var(--teal); color: #fff; }
+.typing-bubble { min-width: 53px; display: flex; align-items: center; gap: 4px; padding-block: 13px; }
+.typing-bubble span { width: 5px; height: 5px; border-radius: 50%; background: #81978b; animation: typing .9s infinite ease-in-out; }
+.typing-bubble span:nth-child(2) { animation-delay: .14s; }
+.typing-bubble span:nth-child(3) { animation-delay: .28s; }
+.suggestions { min-height: 42px; display: flex; gap: 7px; overflow-x: auto; padding: 0 14px 9px; scrollbar-width: none; }
+.suggestions::-webkit-scrollbar { display: none; }
+.suggestion-chip { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #dfe9e4; border-radius: 99px; background: #fff; color: #527568; font-size: 9px; cursor: pointer; transition: background .18s, border-color .18s; }
+.suggestion-chip:hover { border-color: #9fcabe; background: #eff7f3; }
+.chat-form { display: flex; align-items: center; gap: 8px; margin: 0 13px; padding: 6px 6px 6px 12px; border: 1px solid #dfe8e4; border-radius: 10px; background: #fbfcfb; }
+.chat-form:focus-within { border-color: #92bfb3; box-shadow: 0 0 0 3px rgba(36, 125, 114, .09); }
+.chat-form input { width: 100%; height: 34px; border: 0; outline: 0 !important; background: transparent; color: var(--ink); font-size: 11px; }
+.chat-form input::placeholder { color: #9ba9a2; }
+.send-button { width: 35px; height: 35px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 8px; background: var(--teal); color: #fff; cursor: pointer; }
+.send-button:hover { background: var(--teal-dark); }
+.send-button:disabled, .chat-form input:disabled { opacity: .55; cursor: wait; }
+.send-button svg { width: 17px; height: 17px; }
+.chat-note { margin: 9px 15px 12px; color: #91a098; text-align: center; font-size: 8px; }
+
+.contact-section { background: #fff; }
+.contact-layout { display: grid; grid-template-columns: 1fr .95fr; align-items: start; gap: 70px; }
+.contact-copy h2 { margin-bottom: 14px; }
+.contact-copy > p:not(.eyebrow):not(.contact-source) { max-width: 470px; color: var(--muted); font-size: 13px; line-height: 1.85; }
+.contact-cards { display: grid; gap: 9px; margin-top: 24px; }
+.contact-card { display: grid; grid-template-columns: 40px 1fr 18px; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e6ecea; border-radius: 9px; background: #fcfdfc; transition: border-color .18s, background .18s, transform .18s; }
+.contact-card:hover { transform: translateX(2px); border-color: #bdd7d0; background: #f6faf8; }
+.contact-card-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: #edf4f1; color: var(--teal); font-size: 16px; }
+.contact-card small, .contact-card strong { display: block; }
+.contact-card small { color: #80918d; font-size: 8px; font-weight: 750; letter-spacing: .8px; }
+.contact-card strong { margin-top: 3px; color: #35515d; font-size: 11px; font-weight: 650; overflow-wrap: anywhere; }
+.contact-card-arrow { color: #8da59c; font-size: 13px; }
+.contact-source { margin: 12px 0 0; color: #8b999e; font-size: 9px; }
+.contact-form { padding: 24px; border: 1px solid #e3eae7; border-radius: 12px; background: #fbfcfa; box-shadow: 0 12px 35px rgba(32, 62, 66, .06); }
+.form-heading { margin-bottom: 18px; }
+.form-kicker { color: var(--teal); font-size: 9px; font-weight: 750; letter-spacing: .9px; }
+.form-heading h3 { margin: 6px 0 5px; color: var(--ink-strong); font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 500; }
+.form-heading p { margin: 0; color: #71817d; font-size: 10px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { min-width: 0; margin-bottom: 12px; }
+.field label { display: block; margin-bottom: 6px; color: #4f656a; font-size: 10px; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; padding: 10px 11px; border: 1px solid #dfe7e3; border-radius: 7px; outline: 0 !important; background: #fff; color: var(--ink); font-size: 11px; transition: border-color .18s, box-shadow .18s; }
+.field input, .field select { min-height: 40px; }
+.field textarea { min-height: 78px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #82b4a5; box-shadow: 0 0 0 3px rgba(36, 125, 114, .08); }
+.field input::placeholder, .field textarea::placeholder { color: #a0aba5; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #c86c60; }
+.field-error { display: block; min-height: 0; margin-top: 3px; color: #b24c40; font-size: 9px; }
+.field-error:not(:empty) { min-height: 13px; }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+.privacy-note { margin: 0; color: #82918a; font-size: 9px; }
+.button-primary { min-height: 42px; padding-inline: 15px; border: 0; background: var(--teal); color: #fff; }
+.button-primary:hover { background: var(--teal-dark); }
+.form-status { min-height: 0; margin: 8px 0 0; color: #276d54; font-size: 10px; }
+.form-status:not(:empty) { min-height: 16px; }
+.site-footer { border-top: 1px solid #e3eae7; background: #f5f7f4; }
+.footer-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.footer-brand { display: flex; align-items: center; gap: 9px; color: var(--ink-strong); font-size: 11px; font-weight: 700; }
+.footer-brand img { width: 40px; height: 38px; object-fit: contain; }
+.footer-inner > p { margin: 0; color: #788881; font-size: 10px; }
+.footer-links { display: flex; gap: 15px; color: #657a78; font-size: 9px; }
+.footer-links a:hover { color: var(--teal); text-decoration: underline; }
+.developer-credit { padding: 11px 18px 13px; border-top: 1px solid #e3eae7; background: #fff; color: #687b80; text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .25px; }
+.developer-credit .credit-heart { display: inline-block; padding-inline: 3px; color: #d45675; font-size: 13px; vertical-align: -1px; }
+.developer-credit strong { color: var(--blue); font-weight: 750; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@keyframes message-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .6; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+@media (max-width: 960px) {
+  .primary-nav { gap: 16px; }
+  .primary-nav > a { font-size: 11px; }
+  .intro-section { gap: 45px; }
+  .chat-layout, .contact-layout { gap: 38px; }
+  .helpdesk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  html { scroll-padding-top: 72px; }
+  .page-shell { width: calc(100% - 36px); }
+  .utility-inner { min-height: 32px; }
+  .utility-inner > span { display: none; }
+  .utility-links { width: 100%; justify-content: space-between; gap: 8px; font-size: 10px; }
+  .header-inner { min-height: 73px; }
+  .college-brand { gap: 9px; }
+  .college-brand img { width: 49px; height: 49px; }
+  .brand-text strong { font-size: 14px; }
+  .brand-text small { font-size: 9px; }
+  .menu-toggle { display: flex; }
+  .primary-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 9px 18px 17px; border-bottom: 1px solid #e0e8e5; background: #fff; box-shadow: 0 14px 25px rgba(27, 49, 55, .09); }
+  .primary-nav.nav-open { display: flex; flex-direction: column; }
+  .primary-nav > a:not(.nav-contact) { padding: 12px 5px; border-bottom: 1px solid #eef2ef; font-size: 13px; }
+  .primary-nav .nav-contact { justify-content: center; margin-top: 12px; padding: 11px; text-align: center; }
+  .hero-carousel { height: 550px; min-height: 0; }
+  .slide-image { inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0; opacity: .32; box-shadow: none; object-fit: cover; transform: none; }
+  .hero-slide.is-active .slide-image { transform: none; }
+  .slide-portrait { width: 100%; }
+  .slide-shade { inset: 0; width: 100%; background: linear-gradient(90deg, rgba(251, 252, 248, .93), rgba(251, 252, 248, .78)); }
+  .slide-content { justify-content: center; padding-block: 40px 115px; }
+  .slide-content h1, .slide-content h2 { max-width: 580px; font-size: clamp(38px, 9vw, 55px); }
+  .slide-content > p:not(.slide-kicker) { max-width: 490px; font-size: 13px; }
+  .carousel-footer { bottom: 14px; align-items: flex-end; }
+  .carousel-caption { max-width: 46%; font-size: 9px; }
+  .carousel-controls { gap: 6px; }
+  .carousel-arrow { width: 31px; height: 31px; }
+  .carousel-pause { width: 27px; height: 27px; }
+  .intro-section, .chat-layout, .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+  .section-pad { padding-block: 67px; }
+  .intro-copy h2, .section-heading h2, .chat-intro h2, .contact-copy h2 { font-size: 36px; }
+  .college-facts { max-width: 520px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .section-heading > p { max-width: 500px; }
+  .chat-card { max-width: 650px; }
+  .contact-form { max-width: 650px; }
+  .footer-inner { min-height: 115px; flex-wrap: wrap; justify-content: space-between; padding-block: 15px; }
+  .footer-inner > p { order: 3; width: 100%; margin-top: -9px; }
+}
+@media (max-width: 480px) {
+  .page-shell { width: calc(100% - 30px); }
+  .utility-links { font-size: 9px; }
+  .utility-links a:nth-child(3) { display: none; }
+  .brand-text strong { max-width: 225px; font-size: 13px; }
+  .brand-text small { font-size: 8px; }
+  .hero-carousel { height: 520px; }
+  .slide-content { padding-bottom: 112px; }
+  .slide-kicker { font-size: 8px; letter-spacing: .85px; }
+  .slide-content h1, .slide-content h2 { font-size: 37px; letter-spacing: -1px; }
+  .slide-content > p:not(.slide-kicker) { max-width: 340px; font-size: 12px; }
+  .button { min-height: 42px; padding-inline: 13px; font-size: 10px; }
+  .carousel-caption { max-width: 42%; line-height: 1.4; }
+  .carousel-controls { gap: 5px; }
+  .carousel-arrow { width: 28px; height: 28px; font-size: 12px; }
+  .carousel-dot { width: 6px; height: 6px; }
+  .carousel-dot.is-active { width: 17px; }
+  .carousel-pause { width: 25px; height: 25px; }
+  .intro-copy h2, .section-heading h2, .chat-intro h2, .contact-copy h2 { font-size: 32px; }
+  .helpdesk-grid { grid-template-columns: 1fr; gap: 9px; }
+  .help-card { min-height: 130px; padding: 15px; }
+  .help-icon { margin-bottom: 10px; }
+  .help-card-copy { max-width: 290px; }
+  .college-facts { gap: 8px; padding: 12px; }
+  .fact-card { min-height: 95px; padding: 12px; }
+  .fact-number { font-size: 25px; }
+  .fact-wide { min-height: 77px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-form { padding: 18px 15px; }
+  .form-actions { align-items: stretch; flex-direction: column; }
+  .form-submit { width: 100%; }
+  .footer-links { gap: 9px; font-size: 8px; }
+  .footer-brand { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+\n\n
+.college-dashboard{position:relative;isolation:isolate;overflow:hidden;margin:38px auto 28px;padding:clamp(22px,3.2vw,38px);border:1px solid #dce8e9;border-radius:22px;background:radial-gradient(ellipse at 95% 2%,rgba(81,196,190,.13),transparent 31%),linear-gradient(135deg,#f8fbfb,#f1f6f7 60%,#eef5f4);box-shadow:0 16px 42px rgba(31,66,79,.07)}
+.college-dashboard:before{position:absolute;z-index:-1;top:0;right:0;width:55%;height:100%;background-image:linear-gradient(rgba(41,98,115,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(41,98,115,.045) 1px,transparent 1px);background-size:26px 26px;content:"";mask-image:linear-gradient(90deg,transparent,#000)}
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.dashboard-overline{display:flex;align-items:center;gap:8px;margin:0 0 11px;color:#54727d;font-size:9px;font-weight:800;letter-spacing:1.25px}
+.dashboard-live,.dashboard-bottom>span:first-child i{width:7px;height:7px;display:inline-block;border-radius:50%;background:#37b88e;box-shadow:0 0 0 4px rgba(55,184,142,.12);animation:dashboard-pulse 2s infinite}
+.dashboard-heading h2{margin:0;color:#20394e;font-family:Georgia,"Times New Roman",serif;font-size:clamp(29px,3.4vw,42px);font-weight:500;letter-spacing:-1px;line-height:1.15}
+.dashboard-heading h2 em{color:#247d72;font-style:normal}
+.dashboard-heading-copy>p:last-child{margin:9px 0 0;color:#687d84;font-size:12px}
+.dashboard-signal{min-width:222px;display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #dbe7e8;border-radius:13px;background:rgba(255,255,255,.76);box-shadow:0 5px 17px rgba(35,77,87,.05);transition:transform .2s,border-color .2s}
+.dashboard-signal:hover{transform:translateY(-2px);border-color:#a6cecb}
+.dashboard-brain-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#102a3c}
+.dashboard-brain-icon svg,.dashboard-brain-large svg,.chat-brain-icon svg{width:26px;height:26px;stroke:#67e0d7;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.brain-node{fill:#a0fff3;stroke:none;animation:brain-node-pulse 1.3s infinite alternate}
+.dashboard-signal b,.dashboard-signal small{display:block}
+.dashboard-signal b{color:#274253;font-size:9px;letter-spacing:.7px}
+.dashboard-signal small{margin-top:4px;color:#71858a;font-size:10px}
+.signal-chevron{margin-left:auto;color:#328d87;font-size:15px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.dashboard-card{position:relative;min-width:0;min-height:147px;overflow:hidden;padding:15px;border:1px solid #dfe8e9;border-radius:14px;background:rgba(255,255,255,.88);box-shadow:0 5px 18px rgba(33,67,80,.045);animation:dashboard-rise .5s both;transition:transform .2s,box-shadow .2s,border-color .2s}
+.dashboard-card:nth-child(2){animation-delay:.07s}.dashboard-card:nth-child(3){animation-delay:.14s}.dashboard-card:nth-child(4){animation-delay:.21s}
+.dashboard-card:hover{transform:translateY(-3px);border-color:#b9d5d4;box-shadow:0 12px 26px rgba(33,67,80,.09)}
+.dashboard-card-top{display:flex;align-items:center;justify-content:space-between;gap:7px;color:#7b9097;font-size:8px;font-weight:800;letter-spacing:.75px}
+.dashboard-mini-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#edf6f5;color:#398e87;font-size:14px}
+.dashboard-card>strong{display:block;margin-top:12px;color:#203e52;font-size:26px;font-weight:750;letter-spacing:-.7px}
+.dashboard-card>p{margin:1px 0 0;color:#536f79;font-size:10px;font-weight:650}
+.dashboard-card>small{display:block;margin-top:5px;color:#87989e;font-size:8px;line-height:1.4}
+.dashboard-spark{position:absolute;right:14px;bottom:13px;height:26px;display:flex;align-items:flex-end;gap:3px;opacity:.55}
+.dashboard-spark i{width:3px;border-radius:3px 3px 0 0;background:linear-gradient(#4fc8bd,#9ddbd4)}
+.dashboard-spark i:nth-child(1){height:35%}.dashboard-spark i:nth-child(2){height:60%}.dashboard-spark i:nth-child(3){height:42%}.dashboard-spark i:nth-child(4){height:77%}.dashboard-spark i:nth-child(5){height:53%}.dashboard-spark i:nth-child(6){height:92%}.dashboard-spark i:nth-child(7){height:69%}.dashboard-spark i:nth-child(8){height:100%}
+.dashboard-brain-card{display:flex;flex-direction:column;align-items:flex-start;border-color:#183d4b;background:radial-gradient(ellipse at 100% 0,rgba(74,204,194,.22),transparent 45%),linear-gradient(145deg,#122c40,#164958);color:#f3fcff}
+.dashboard-brain-card:hover{border-color:#63bbb6;box-shadow:0 12px 26px rgba(17,58,68,.18)}
+.dashboard-brain-card .dashboard-card-top{width:100%;color:#b9d4d8}
+.dashboard-online{display:flex;align-items:center;gap:5px;color:#a1f3d4;font-size:8px}
+.dashboard-online i{width:6px;height:6px;border-radius:50%;background:#66efbb;box-shadow:0 0 9px #66efbb}
+.dashboard-brain-large{position:absolute;top:39px;right:15px;width:47px;height:47px;display:grid;place-items:center;border:1px solid rgba(116,230,220,.21);border-radius:13px;background:rgba(255,255,255,.06)}
+.dashboard-brain-large svg{width:32px;height:32px}
+.dashboard-brain-card>strong{max-width:calc(100% - 51px);margin-top:12px;color:#f3fcff;font-size:16px;letter-spacing:-.2px}
+.dashboard-brain-card>p{margin-top:3px;color:#b4d3d7;font-size:9px;font-weight:500}
+.dashboard-brain-link{margin-top:auto;padding-top:10px;color:#92f0df;font-size:9px;font-weight:750}
+.dashboard-brain-link b{margin-left:5px}
+.dashboard-bottom{display:flex;align-items:center;gap:13px;margin-top:17px;color:#72858b;font-size:9px}
+.dashboard-bottom>span:first-child{display:flex;align-items:center;gap:8px;color:#527176;font-weight:700}
+.dashboard-bottom>span:first-child i{width:6px;height:6px}
+.dashboard-divider{width:1px;height:14px;background:#d5e0e2}
+.dashboard-bottom>a{margin-left:auto;color:#277e78;font-weight:750}
+.dashboard-bottom>a:hover{text-decoration:underline}
+.chat-section{background:linear-gradient(180deg,#eaf2f1,#f4f8f8)}
+.chat-card{border-color:#d7e3e6;border-radius:17px;box-shadow:0 20px 50px rgba(18,48,65,.13)}
+.chat-header{position:relative;border:0;background:radial-gradient(ellipse at 100% 0,rgba(67,196,190,.18),transparent 42%),linear-gradient(115deg,#12273a,#174253)}
+.chat-logo{border-radius:10px}
+.chat-brain-icon{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(102,226,216,.3);border-radius:10px;background:rgba(89,210,199,.11)}
+.chat-brain-icon svg{width:24px;height:24px}
+.chat-person strong{color:#f1f9fc}
+.chat-person small{color:#b3ccd0;font-size:9px}
+.chat-person small:before{width:6px;height:6px;display:inline-block;margin-right:6px;border-radius:50%;background:#5de8b4;box-shadow:0 0 8px #5de8b4;content:"";animation:dashboard-pulse 1.8s infinite}
+.chat-person small[data-mode="knowledge"]:before{background:#e8c76c;box-shadow:0 0 7px rgba(232,199,108,.7)}
+.chat-person small[data-mode="ai"]:before{background:#5de8b4;box-shadow:0 0 8px #5de8b4}
+.chat-reset{background:rgba(255,255,255,.1);color:#d9f1f1}
+.chat-reset:hover{background:rgba(255,255,255,.18);color:#fff}
+.chat-messages{background:radial-gradient(ellipse at top right,rgba(54,177,173,.07),transparent 42%),#fbfcfd}
+.assistant-row .message-bubble{border-color:#e1eaec;background:#f4f8fa;color:#314955}
+.user-row .message-bubble{border-color:#216c78;background:linear-gradient(135deg,#247d72,#21647b)}
+@keyframes dashboard-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dashboard-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes brain-node-pulse{from{opacity:.42}to{opacity:1;filter:drop-shadow(0 0 4px #79fff1)}}
+@media(max-width:1000px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-brain-card{min-height:147px}}
+@media(max-width:760px){.college-dashboard{margin:25px auto 19px;padding:21px 18px;border-radius:18px}.dashboard-heading{align-items:flex-start;flex-direction:column;gap:16px}.dashboard-signal{width:100%;min-width:0}.dashboard-grid{gap:9px;margin-top:18px}.dashboard-card{min-height:136px;padding:12px}.dashboard-card>strong{font-size:23px}.dashboard-brain-card>strong{font-size:14px}.dashboard-bottom{flex-wrap:wrap;gap:8px}.dashboard-bottom>span:nth-child(3){flex:1}.dashboard-bottom>a{width:100%;margin:4px 0 0}.dashboard-divider{display:none}}
+@media(max-width:400px){.dashboard-grid{grid-template-columns:1fr 1fr}.dashboard-card{min-height:131px}.dashboard-brain-card{grid-column:1/-1}.dashboard-heading h2{font-size:30px}.dashboard-card-top{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.dashboard-live,.dashboard-bottom>span:first-child i,.brain-node,.chat-person small:before{animation:none!important}.dashboard-card{animation:none!important}}
+
+</style>
+    <script type="module">
+(() => {
+  const menuToggle = document.querySelector("#menu-toggle");
+  const nav = document.querySelector("#primary-nav");
+
+  menuToggle.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!open));
+    menuToggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+    nav.classList.toggle("nav-open", !open);
+  });
+  nav.addEventListener("click", (event) => {
+    if (!event.target.closest("a")) return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    nav.classList.remove("nav-open");
+  });
+
+  const slides = [...document.querySelectorAll("[data-slide]")];
+  const dots = [...document.querySelectorAll("[data-slide-to]")];
+  const caption = document.querySelector("#slide-caption");
+  const pauseButton = document.querySelector("#carousel-pause");
+  const captions = [
+    "College entrance · Government P.G. College, Jind",
+    "Campus events · Student community",
+    "Sports and activities · Beyond the classroom",
+    "College office · Here to help",
+  ];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeSlide = 0;
+  let timer = 0;
+  let paused = reduceMotion;
+
+  function showSlide(index) {
+    activeSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const active = i === activeSlide;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+      slide.inert = !active;
+    });
+    dots.forEach((dot, i) => {
+      const active = i === activeSlide;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", String(active));
+    });
+    caption.textContent = captions[activeSlide];
+  }
+
+  function stopRotation() {
+    if (timer) window.clearInterval(timer);
+    timer = 0;
+  }
+  function startRotation() {
+    stopRotation();
+    if (paused || reduceMotion || document.hidden) return;
+    timer = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+  }
+  function setPaused(value) {
+    paused = value;
+    pauseButton.textContent = paused ? "▶" : "Ⅱ";
+    pauseButton.setAttribute("aria-label", paused ? "Resume banner rotation" : "Pause banner rotation");
+    pauseButton.title = paused ? "Resume banner rotation" : "Pause banner rotation";
+    if (paused) stopRotation(); else startRotation();
+  }
+
+  document.querySelector("[data-carousel='previous']").addEventListener("click", () => {
+    showSlide(activeSlide - 1);
+    startRotation();
+  });
+  document.querySelector("[data-carousel='next']").addEventListener("click", () => {
+    showSlide(activeSlide + 1);
+    startRotation();
+  });
+  dots.forEach((dot) => dot.addEventListener("click", () => {
+    showSlide(Number(dot.dataset.slideTo));
+    startRotation();
+  }));
+  pauseButton.addEventListener("click", () => setPaused(!paused));
+  const carousel = document.querySelector(".hero-carousel");
+  carousel.addEventListener("mouseenter", stopRotation);
+  carousel.addEventListener("mouseleave", startRotation);
+  carousel.addEventListener("focusin", stopRotation);
+  carousel.addEventListener("focusout", (event) => {
+    if (!carousel.contains(event.relatedTarget)) startRotation();
+  });
+  document.addEventListener("visibilitychange", startRotation);
+  startRotation();
+
+  const quickSuggestions = [
+    "How do I apply for admission?",
+    "Which courses are available?",
+    "How can I contact the college?",
+  ];
+  const localFaqs = [
+    {
+      label: "Admissions & registration",
+      keywords: ["admission", "admissions", "apply", "application", "eligibility", "deadline", "registration", "enrol", "enroll", "intake"],
+      answer: "Admission dates, eligibility, and required documents can change by programme and session. Check the latest notice on the official college website or contact Government P.G. College, Jind at 01681-249580 or gc_jind@yahoo.co.in.",
+      suggestions: ["Which courses are available?", "How do I ask about scholarships?", "How can I contact the college?"],
+    },
+    {
+      label: "Courses & departments",
+      keywords: ["course", "courses", "programme", "programmes", "program", "programs", "subject", "subjects", "degree", "department", "departments", "faculty", "study"],
+      answer: "For the current course and subject list, please check the college prospectus or contact the college office. Programme availability may change by academic session. College email: gc_jind@yahoo.co.in · Phone: 01681-249580.",
+      suggestions: ["How do I apply for admission?", "Where do I ask about exams?", "How can I contact the college?"],
+    },
+    {
+      label: "Fees & scholarships",
+      keywords: ["fee", "fees", "tuition", "cost", "costs", "payment", "scholarship", "scholarships", "financial aid", "grant", "scheme", "waiver"],
+      answer: "Fee amounts and scholarship eligibility depend on the current course and government scheme. Ask the college office for the latest fee notice and scholarship deadlines: 01681-249580 · gc_jind@yahoo.co.in. This helpdesk does not quote unverified amounts.",
+      suggestions: ["How do I apply for admission?", "Which courses are available?", "How can I contact the college?"],
+    },
+    {
+      label: "Examinations & results",
+      keywords: ["exam", "exams", "examination", "examinations", "result", "results", "recheck", "revaluation", "admit card", "date sheet", "timetable"],
+      answer: "For examination forms, date sheets, admit cards, and results, contact the college examination office. Government P.G. College, Jind is listed as affiliated with Chaudhary Ranbir Singh University, Jind. Confirm current notices with the college at 01681-249580.",
+      suggestions: ["How do I ask for a certificate?", "How can I contact the college?", "Which courses are available?"],
+    },
+    {
+      label: "Certificates & documents",
+      keywords: ["certificate", "certificates", "document", "documents", "transcript", "migration", "character", "bonafide", "noc", "marksheet", "marksheets"],
+      answer: "For transcripts, migration, character, bonafide, or other certificates, ask the college office which application form, identification, and fee are currently required. Phone: 01681-249580 · Email: gc_jind@yahoo.co.in.",
+      suggestions: ["Where do I ask about exams?", "How do I apply for admission?", "How can I contact the college?"],
+    },
+    {
+      label: "Faculty & departments",
+      keywords: ["faculty", "professor", "teacher", "lecturer", "staff", "hod", "academic guidance"],
+      answer: "For a current faculty directory, department contact, or academic guidance, please contact the college office. Staff information can change, so this demo does not display an unverified directory. Phone: 01681-249580 · Email: gc_jind@yahoo.co.in.",
+      suggestions: ["Which courses are available?", "How do I apply for admission?", "How can I contact the college?"],
+    },
+    {
+      label: "Campus facilities & student life",
+      keywords: ["campus", "facility", "facilities", "library", "lab", "laboratory", "sports", "event", "activities", "student life", "visit", "tour", "hostel", "transport"],
+      answer: "The photos on this page show the college entrance, campus activities, and sports. For current facility access, campus visits, hostel, or transport information, please confirm with the college office at 01681-249580.",
+      suggestions: ["How do I apply for admission?", "How can I contact the college?", "Where do I ask about exams?"],
+    },
+    {
+      label: "Contact the college office",
+      keywords: ["contact", "phone", "telephone", "email", "address", "location", "directions", "office", "reach", "call", "where is the college", "where is college", "where are you located", "located", "map"],
+      answer: "Government P.G. College, Jind\nPhone: 01681-249580\nEmail: gc_jind@yahoo.co.in\nAddress: Gohana Road, Housing Board Colony, Shiv Colony, Jind, Haryana 126102.",
+      suggestions: ["How do I apply for admission?", "Where do I ask about exams?", "How do I ask for a certificate?"],
+    },
+    {
+      label: "Office hours & working days",
+      keywords: ["hours", "timings", "timing", "opening hours", "working days", "open today", "office hours"],
+      answer: "Current office hours and working days are not verified in this guide. Please call Government P.G. College, Jind at 01681-249580 or email gc_jind@yahoo.co.in before visiting.",
+      suggestions: ["How can I contact the college?", "Where is the college?", "How do I apply for admission?"],
+    },
+    {
+      label: "College profile & affiliation",
+      keywords: ["about", "history", "established", "founded", "affiliation", "affiliated", "university", "crsu", "institution"],
+      answer: "Government P.G. College, Jind was established in 1960 and is affiliated with Chaudhary Ranbir Singh University (CRSU), Jind. For current academic notices, please confirm with the college office.",
+      suggestions: ["How do I apply for admission?", "Where is the college?", "How can I contact the college?"],
+    },
+  ];
+
+  const chatForm = document.querySelector("#chat-form");
+  const chatInput = document.querySelector("#chat-input");
+  const messages = document.querySelector("#chat-messages");
+  const chatStatus = document.querySelector("#chat-status");
+  function setAssistantMode(mode) {
+    if (!chatStatus) return;
+    chatStatus.dataset.mode = mode;
+    chatStatus.textContent = mode === "ai"
+      ? "AI brain · verified college context"
+      : "College knowledge guide";
+  }
+  if (chatStatus && window.location.protocol !== "file:") {
+    fetch("/health").then((response) => response.json()).then((data) => {
+      setAssistantMode(data.assistant_mode === "ai" ? "ai" : "knowledge");
+    }).catch(() => setAssistantMode("knowledge"));
+  }
+
+
+  const suggestions = document.querySelector("#suggestions");
+  const sendButton = chatForm.querySelector("button[type='submit']");
+  let waitingForReply = false;
+
+  function answerLocally(question) {
+    const raw = question.toLowerCase().trim();
+    if (/^(hi|hello|hey|namaste|greetings|good morning|good afternoon|good evening)\b/.test(raw)) {
+      return { answer: "Hello! I’m College Brain for Government P.G. College, Jind. Ask about admissions, courses, fees, exams, facilities, or college contacts.", suggestions: quickSuggestions };
+    }
+    const normalized = " " + raw.replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    const ranked = localFaqs
+      .map((faq) => ({ faq, score: faq.keywords.filter((word) => normalized.includes(" " + word + " ")).length }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score);
+    if (!ranked.length) {
+      return { answer: "I can help route questions about admissions, courses, fees, scholarships, exams, certificates, faculty, campus facilities, and college contacts. Choose a helpdesk type or contact the college office directly.", suggestions: quickSuggestions };
+    }
+    const best = ranked.filter((item) => item.score === ranked[0].score);
+    if (best.length > 1) {
+      return { answer: "Your question could fit more than one helpdesk. Which topic should I start with?", suggestions: best.slice(0, 3).map((item) => item.faq.label) };
+    }
+    return { answer: best[0].faq.answer, suggestions: best[0].faq.suggestions };
+  }
+
+  function addMessage(text, role) {
+    const row = document.createElement("div");
+    row.className = "message-row " + (role === "user" ? "user-row" : "assistant-row");
+    const avatar = document.createElement("span");
+    avatar.className = "message-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = role === "user" ? "You" : "GC";
+    const stack = document.createElement("div");
+    stack.className = "message-stack";
+    const sender = document.createElement("span");
+    sender.className = "message-sender";
+    sender.textContent = role === "user" ? "You" : "College Helpdesk";
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    bubble.textContent = text;
+    stack.append(sender, bubble);
+    if (role === "user") row.append(stack, avatar); else row.append(avatar, stack);
+    messages.append(row);
+    messages.scrollTop = messages.scrollHeight;
+    return row;
+  }
+
+  function setSuggestions(items) {
+    suggestions.replaceChildren();
+    items.forEach((text) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "suggestion-chip";
+      chip.textContent = text;
+      suggestions.append(chip);
+    });
+  }
+
+  function showTyping() {
+    const row = document.createElement("div");
+    row.className = "message-row assistant-row typing-row";
+    row.setAttribute("aria-label", "Helpdesk is typing");
+    row.innerHTML = '<span class="message-avatar" aria-hidden="true">GC</span><div class="message-stack"><div class="message-bubble typing-bubble" aria-hidden="true"><span></span><span></span><span></span></div></div>';
+    messages.append(row);
+    messages.scrollTop = messages.scrollHeight;
+    return row;
+  }
+
+  function setBusy(busy) {
+    waitingForReply = busy;
+    chatInput.disabled = busy;
+    sendButton.disabled = busy;
+    chatInput.placeholder = busy ? "One moment..." : "Type your question...";
+  }
+
+  async function sendQuestion(rawQuestion) {
+    const question = rawQuestion.trim();
+    if (!question || waitingForReply) return;
+    chatInput.value = "";
+    addMessage(question, "user");
+    setSuggestions([]);
+    setBusy(true);
+    const typing = showTyping();
+    try {
+      let result;
+      if (window.location.protocol !== "file:") {
+        try {
+          const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: question }) });
+          const data = await response.json();
+          if (response.ok) result = data;
+        } catch (error) {
+          result = null;
+        }
+      }
+      if (!result) result = answerLocally(question);
+      if (result.mode) setAssistantMode(result.mode);
+      typing.remove();
+      addMessage(result.answer, "assistant");
+      setSuggestions(Array.isArray(result.suggestions) && result.suggestions.length ? result.suggestions : quickSuggestions);
+    } finally {
+      typing.remove();
+      setBusy(false);
+      chatInput.focus();
+    }
+  }
+
+  chatForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = chatInput.value;
+    chatInput.value = "";
+    sendQuestion(question);
+  });
+  suggestions.addEventListener("click", (event) => {
+    const chip = event.target.closest(".suggestion-chip");
+    if (chip && !waitingForReply) sendQuestion(chip.textContent);
+  });
+  const helpTopicPrompts = {
+    "Admissions & registration": "How do I apply for admission?",
+    "Courses & departments": "Which courses are available?",
+    "Fees & scholarships": "How do I ask about fees and scholarships?",
+    "Examinations & results": "Where do I ask about examinations and results?",
+    "Certificates & documents": "How do I ask for certificates and documents?",
+    "Faculty & departments": "How can I contact a faculty department?",
+    "Campus facilities & student life": "What campus facilities and student activities are available?",
+    "Contact the college office": "How can I contact the college?",
+  };
+  document.querySelectorAll("[data-help-topic]").forEach((item) => {
+    item.addEventListener("click", (event) => {
+      if (item.tagName === "BUTTON") event.preventDefault();
+      const topic = item.dataset.helpTopic;
+      const question = helpTopicPrompts[topic] || topic;
+      document.querySelector("#chat").scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => sendQuestion(question), 120);
+    });
+  });
+  document.querySelector("#chat-reset").addEventListener("click", () => {
+    if (waitingForReply) return;
+    messages.replaceChildren();
+    addMessage("Namaste! Welcome to Government P.G. College, Jind. Which helpdesk can I guide you to?", "assistant");
+    setSuggestions(quickSuggestions);
+    chatInput.value = "";
+    chatInput.focus();
+  });
+
+  const contactForm = document.querySelector("#contact-form");
+  const formStatus = document.querySelector("#form-status");
+  const fields = {
+    topic: { input: document.querySelector("#contact-topic"), error: document.querySelector("#topic-error") },
+    name: { input: document.querySelector("#contact-name"), error: document.querySelector("#name-error") },
+    email: { input: document.querySelector("#contact-email"), error: document.querySelector("#email-error") },
+    message: { input: document.querySelector("#contact-message"), error: document.querySelector("#message-error") },
+  };
+  function setFieldError(field, message) {
+    field.error.textContent = message;
+    field.input.setAttribute("aria-invalid", String(Boolean(message)));
+    if (message) field.input.setAttribute("aria-describedby", field.error.id); else field.input.removeAttribute("aria-describedby");
+  }
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    formStatus.textContent = "";
+    const values = {
+      topic: fields.topic.input.value.trim(),
+      name: fields.name.input.value.trim(),
+      email: fields.email.input.value.trim(),
+      message: fields.message.input.value.trim(),
+    };
+    setFieldError(fields.topic, values.topic ? "" : "Choose a helpdesk topic.");
+    setFieldError(fields.name, !values.name ? "Enter your name." : values.name.length > 80 ? "Use 80 characters or fewer." : "");
+    setFieldError(fields.email, !values.email ? "Enter your email address." : !fields.email.input.validity.valid ? "Enter a valid email address." : "");
+    setFieldError(fields.message, !values.message ? "Enter your question." : values.message.length > 400 ? "Use 400 characters or fewer." : "");
+    const invalid = Object.values(fields).find((field) => field.input.getAttribute("aria-invalid") === "true");
+    if (invalid) {
+      invalid.input.focus();
+      formStatus.textContent = "Please check the highlighted fields.";
+      return;
+    }
+    const submit = contactForm.querySelector("button[type='submit']");
+    submit.disabled = true;
+    submit.textContent = "Checking...";
+    const localSuccess = "Your " + values.topic + " enquiry is valid. It was not forwarded or saved; please contact the college office at 01681-249580 or gc_jind@yahoo.co.in.";
+    try {
+      if (window.location.protocol === "file:") {
+        formStatus.textContent = localSuccess;
+        contactForm.reset();
+        return;
+      }
+      const response = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Please check the information above.");
+      formStatus.textContent = data.message;
+      contactForm.reset();
+    } catch (error) {
+      formStatus.textContent = localSuccess;
+      contactForm.reset();
+    } finally {
+      submit.disabled = false;
+      submit.innerHTML = 'Check enquiry <span aria-hidden="true">→</span>';
+      Object.values(fields).forEach((field) => setFieldError(field, ""));
+    }
+  });
+  Object.values(fields).forEach(({ input, error }) => input.addEventListener("input", () => {
+    if (input.getAttribute("aria-invalid") === "true") {
+      error.textContent = "";
+      input.setAttribute("aria-invalid", "false");
+      input.removeAttribute("aria-describedby");
+    }
+  }));
+})();
+
+</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="utility-bar">
+      <div class="page-shell utility-inner">
+        <span>Government of Haryana <span class="utility-separator">/</span> Higher Education</span>
+        <div class="utility-links">
+          <a href="tel:+911681249580">Call: 01681-249580</a>
+          <a href="mailto:gc_jind@yahoo.co.in">Email the college</a>
+          <a href="http://govtcollegejind.ac.in/" target="_blank" rel="noopener noreferrer">Official website <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="page-shell header-inner">
+        <a class="college-brand" href="#home" aria-label="Government P.G. College, Jind home">
+          <img src="static/images/college-logo.png" alt="Government College Jind crest" width="66" height="62">
+          <span class="brand-text"><strong>Government P.G. College, Jind</strong><small>Government of Haryana <span aria-hidden="true">·</span> Higher Education</small></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#about">About</a>
+          <a href="#helpdesk">Helpdesk</a>
+          <a href="#chat">Ask a question</a>
+          <a class="nav-contact" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-carousel" id="home" aria-label="College highlights" aria-roledescription="carousel">
+        <div class="slides" id="slides" aria-live="off">
+          <article class="hero-slide is-active" data-slide="0" aria-label="1 of 4" aria-hidden="false">
+            <img class="slide-image" src="static/images/college-gate.png" alt="Main entrance of Government College, Jind">
+            <div class="slide-shade"></div>
+            <div class="page-shell slide-content">
+              <p class="slide-kicker"><span></span> GOVERNMENT P.G. COLLEGE · JIND</p>
+              <h1>A place to learn.<br><em>A future to shape.</em></h1>
+              <p>Discover your next step at Government P.G. College, Jind. Our helpdesk can guide you to the right college office.</p>
+              <div class="slide-actions"><a class="button button-white" href="#helpdesk">Explore student help <span aria-hidden="true">→</span></a><a class="button button-glass" href="#about">About the college</a></div>
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="1" aria-label="2 of 4" aria-hidden="true" inert>
+            <img class="slide-image" src="static/images/college-event.png" alt="Students gathered for a college campus event">
+            <div class="slide-shade"></div>
+            <div class="page-shell slide-content">
+              <p class="slide-kicker"><span></span> CAMPUS LIFE</p>
+              <h2>Learning grows<br><em>through community.</em></h2>
+              <p>Find information about college activities, student support, and getting involved on campus.</p>
+              <div class="slide-actions"><a class="button button-white" href="#helpdesk" data-help-topic="Campus facilities & student life">Ask about campus life <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="2" aria-label="3 of 4" aria-hidden="true" inert>
+            <img class="slide-image" src="static/images/college-sports.png" alt="Students taking part in a sports activity on campus">
+            <div class="slide-shade"></div>
+            <div class="page-shell slide-content">
+              <p class="slide-kicker"><span></span> BEYOND THE CLASSROOM</p>
+              <h2>Make room for<br><em>every kind of growth.</em></h2>
+              <p>Ask the college office about sports, activities, facilities, and student opportunities.</p>
+              <div class="slide-actions"><a class="button button-white" href="#helpdesk" data-help-topic="Campus facilities & student life">Find student support <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+          <article class="hero-slide" data-slide="3" aria-label="4 of 4" aria-hidden="true" inert>
+            <img class="slide-image slide-portrait" src="static/images/college-principal.png" alt="College office staff member seated at a desk">
+            <div class="slide-shade"></div>
+            <div class="page-shell slide-content">
+              <p class="slide-kicker"><span></span> HERE TO HELP</p>
+              <h2>Clear guidance<br><em>for your next step.</em></h2>
+              <p>Connect with the right helpdesk for admissions, examinations, scholarships, or documents.</p>
+              <div class="slide-actions"><a class="button button-white" href="#contact">Contact the college <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+        </div>
+        <div class="page-shell carousel-footer">
+          <div class="carousel-caption"><span class="caption-line"></span><span id="slide-caption">College entrance · Government P.G. College, Jind</span></div>
+          <div class="carousel-controls" aria-label="Banner controls">
+            <button class="carousel-arrow" type="button" data-carousel="previous" aria-label="Previous banner">←</button>
+            <div class="carousel-dots" role="group" aria-label="Choose a banner">
+              <button type="button" class="carousel-dot is-active" data-slide-to="0" aria-label="Show banner 1" aria-current="true"></button>
+              <button type="button" class="carousel-dot" data-slide-to="1" aria-label="Show banner 2" aria-current="false"></button>
+              <button type="button" class="carousel-dot" data-slide-to="2" aria-label="Show banner 3" aria-current="false"></button>
+              <button type="button" class="carousel-dot" data-slide-to="3" aria-label="Show banner 4" aria-current="false"></button>
+            </div>
+            <button class="carousel-arrow" type="button" data-carousel="next" aria-label="Next banner">→</button>
+            <button class="carousel-pause" id="carousel-pause" type="button" aria-label="Pause banner rotation" title="Pause banner rotation">Ⅱ</button>
+          </div>
+        </div>
+      </section>
+
+<section class="college-dashboard page-shell" id="dashboard" aria-labelledby="dashboard-title">
+  <div class="dashboard-heading">
+    <div class="dashboard-heading-copy">
+      <p class="dashboard-overline"><span class="dashboard-live"></span> CAMPUS DASHBOARD <span aria-hidden="true">/</span> JIND</p>
+      <h2 id="dashboard-title">Your college, <em>in focus.</em></h2>
+      <p>A clear starting point for your next step at Government P.G. College, Jind.</p>
+    </div>
+    <div class="dashboard-signal"><span class="dashboard-brain-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7c-4-5-12-2-12 4-6 1-8 9-3 13-4 5-1 12 5 13 1 6 8 8 12 4V7Z"/><path d="M24 7c4-5 12-2 12 4 6 1 8 9 3 13 4 5 1 12-5 13-1 6-8 8-12 4M24 8v33M14 15l6 4m14-4-6 4M12 26l7-1m17 1-7-1M17 35l5-5m9 5-5-5"/><circle class="brain-node" cx="14" cy="15" r="1.8"/><circle class="brain-node" cx="34" cy="15" r="1.8"/><circle class="brain-node" cx="12" cy="26" r="1.8"/><circle class="brain-node" cx="36" cy="26" r="1.8"/></svg></span><span><b>COLLEGE BRAIN</b><small>Student helpdesk</small></span><span class="signal-chevron" aria-hidden="true">↗</span></div>
+  </div>
+  <div class="dashboard-grid">
+    <article class="dashboard-card">
+      <div class="dashboard-card-top"><span>01 / INSTITUTION</span><span class="dashboard-mini-icon">✳</span></div>
+      <strong>1960</strong><p>Established</p><div class="dashboard-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+    <article class="dashboard-card">
+      <div class="dashboard-card-top"><span>02 / ACADEMICS</span><span class="dashboard-mini-icon">⌘</span></div>
+      <strong>CRSU</strong><p>Affiliated university</p><small>Chaudhary Ranbir Singh University</small>
+    </article>
+    <article class="dashboard-card">
+      <div class="dashboard-card-top"><span>03 / LOCATION</span><span class="dashboard-mini-icon">⌖</span></div>
+      <strong>Jind</strong><p>Gohana Road · Haryana</p><small>PIN 126102</small>
+    </article>
+    <a class="dashboard-card dashboard-brain-card" href="#chat" aria-label="Ask College Brain a question">
+      <div class="dashboard-card-top"><span>04 / STUDENT SUPPORT</span><span class="dashboard-online"><i></i> READY</span></div>
+      <span class="dashboard-brain-large"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7c-4-5-12-2-12 4-6 1-8 9-3 13-4 5-1 12 5 13 1 6 8 8 12 4V7Z"/><path d="M24 7c4-5 12-2 12 4 6 1 8 9 3 13 4 5 1 12-5 13-1 6-8 8-12 4M24 8v33M14 15l6 4m14-4-6 4M12 26l7-1m17 1-7-1M17 35l5-5m9 5-5-5"/><circle class="brain-node" cx="14" cy="15" r="1.8"/><circle class="brain-node" cx="34" cy="15" r="1.8"/><circle class="brain-node" cx="12" cy="26" r="1.8"/><circle class="brain-node" cx="36" cy="26" r="1.8"/></svg></span>
+      <strong>Ask College Brain</strong><p>Admissions · courses · fees · exams</p><span class="dashboard-brain-link">Start a conversation <b aria-hidden="true">→</b></span>
+    </a>
+  </div>
+  <div class="dashboard-bottom"><span><i></i> College helpdesk online</span><span class="dashboard-divider"></span><span>Confirmed college details · session-specific guidance</span><a href="#helpdesk">Explore helpdesks <b aria-hidden="true">↗</b></a></div>
+</section>
+
+      <section class="intro-section page-shell section-pad" id="about" aria-labelledby="about-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span></span> WELCOME TO JIND</p>
+          <h2 id="about-title">Education with<br><em>purpose and possibility.</em></h2>
+          <p>Government P.G. College, Jind is a co-educational government college serving students in the Jind community. Explore the site, then use the helpdesk to find the right office for your question.</p>
+          <a class="text-link" href="http://govtcollegejind.ac.in/" target="_blank" rel="noopener noreferrer">Visit the official college website <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="college-facts" aria-label="College facts">
+          <div class="fact-card"><span class="fact-number">1960</span><span class="fact-label">Established</span></div>
+          <div class="fact-card"><span class="fact-number">Co-ed</span><span class="fact-label">Urban college</span></div>
+          <div class="fact-card fact-wide"><span class="fact-icon" aria-hidden="true">✳</span><span><strong>Affiliated with</strong><small>Chaudhary Ranbir Singh University, Jind</small></span></div>
+          <p class="fact-source">College profile details: <a href="https://highereduhry.ac.in/forms/WebPages/Colleges" target="_blank" rel="noopener noreferrer">Haryana Directorate of Higher Education ↗</a>.</p>
+        </div>
+      </section>
+
+      <section class="helpdesk-section section-pad" id="helpdesk" aria-labelledby="helpdesk-title">
+        <div class="page-shell">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span></span> STUDENT SUPPORT</p><h2 id="helpdesk-title">How can we <em>help you?</em></h2></div>
+            <p>Choose a helpdesk topic to see a quick answer or find the correct college contact.</p>
+          </div>
+          <div class="helpdesk-grid">
+            <button class="help-card" type="button" data-help-topic="Admissions & registration"><span class="help-icon icon-blue" aria-hidden="true">01</span><span class="help-card-title">Admissions &amp; registration</span><span class="help-card-copy">Application steps, eligibility, and admission dates</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card" type="button" data-help-topic="Courses & departments"><span class="help-icon icon-green" aria-hidden="true">02</span><span class="help-card-title">Courses &amp; departments</span><span class="help-card-copy">Programme, subject, and department enquiries</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card" type="button" data-help-topic="Fees & scholarships"><span class="help-icon icon-gold" aria-hidden="true">03</span><span class="help-card-title">Fees &amp; scholarships</span><span class="help-card-copy">Fee schedules, scholarships, and student schemes</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card" type="button" data-help-topic="Examinations & results"><span class="help-icon icon-lilac" aria-hidden="true">04</span><span class="help-card-title">Exams &amp; results</span><span class="help-card-copy">Examination forms, dates, results, and rechecking</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card" type="button" data-help-topic="Certificates & documents"><span class="help-icon icon-coral" aria-hidden="true">05</span><span class="help-card-title">Certificates &amp; documents</span><span class="help-card-copy">Transcripts, migration, character, and other certificates</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card" type="button" data-help-topic="Faculty & departments"><span class="help-icon icon-blue" aria-hidden="true">06</span><span class="help-card-title">Faculty &amp; departments</span><span class="help-card-copy">Faculty contacts, office hours, and academic guidance</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card" type="button" data-help-topic="Campus facilities & student life"><span class="help-icon icon-green" aria-hidden="true">07</span><span class="help-card-title">Campus &amp; student life</span><span class="help-card-copy">Library, facilities, activities, sports, and campus visits</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+            <button class="help-card help-card-contact" type="button" data-help-topic="Contact the college office"><span class="help-icon icon-ink" aria-hidden="true">08</span><span class="help-card-title">Contact the college office</span><span class="help-card-copy">Get the official phone number, email, and address</span><span class="help-arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat-section section-pad" id="chat" aria-labelledby="chat-title">
+        <div class="page-shell chat-layout">
+          <div class="chat-intro">
+            <p class="eyebrow"><span></span> COLLEGE BRAIN · STUDENT AI</p>
+            <h2 id="chat-title">Your campus<br><em>has answers.</em></h2>
+            <p>Ask naturally about college life. Answers use confirmed information; check session-specific dates and fees with the college.</p>
+            <div class="chat-quick-links"><span>Admissions</span><span>Exams</span><span>Scholarships</span><span>Certificates</span></div>
+          </div>
+          <section class="chat-card" aria-label="Government College Jind helpdesk assistant">
+            <div class="chat-header">
+              <span class="chat-logo"><img src="static/images/college-logo.png" alt="" width="36" height="36"></span>
+              <span class="chat-brain-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7c-4-5-12-2-12 4-6 1-8 9-3 13-4 5-1 12 5 13 1 6 8 8 12 4V7Z"/><path d="M24 7c4-5 12-2 12 4 6 1 8 9 3 13 4 5 1 12-5 13-1 6-8 8-12 4M24 8v33M14 15l6 4m14-4-6 4M12 26l7-1m17 1-7-1M17 35l5-5m9 5-5-5"/><circle class="brain-node" cx="14" cy="15" r="1.8"/><circle class="brain-node" cx="34" cy="15" r="1.8"/><circle class="brain-node" cx="12" cy="26" r="1.8"/><circle class="brain-node" cx="36" cy="26" r="1.8"/></svg></span>
+              <span class="chat-person"><strong>College Brain</strong><small id="chat-status" data-mode="knowledge">Verified college knowledge</small></span>
+              <button class="chat-reset" id="chat-reset" type="button" aria-label="Start a new conversation" title="Start a new conversation">↻</button>
+            </div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Helpdesk conversation">
+              <div class="message-row assistant-row"><span class="message-avatar" aria-hidden="true">GC</span><div class="message-stack"><span class="message-sender">College Helpdesk <span>· welcome</span></span><div class="message-bubble assistant-bubble">Namaste! I’m College Brain, your Government P.G. College, Jind assistant. Ask a natural question about admissions, courses, fees, exams, documents, faculty or student services.</div></div></div>
+            </div>
+            <div class="suggestions" id="suggestions" aria-label="Popular helpdesk questions">
+              <button type="button" class="suggestion-chip">How do I apply for admission?</button>
+              <button type="button" class="suggestion-chip">How can I contact the college?</button>
+              <button type="button" class="suggestion-chip">Where do I ask about exams?</button>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <label class="sr-only" for="chat-input">Type your college enquiry</label>
+              <input id="chat-input" name="message" maxlength="500" autocomplete="off" placeholder="Type your question..." required>
+              <button class="send-button" type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.2 18-3.8-7L3 10.2 21 3Zm0 0L10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </form>
+            <p class="chat-note">Grounded college guidance · confirm current dates, fees, and eligibility with the college.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="contact-section section-pad" id="contact" aria-labelledby="contact-title">
+        <div class="page-shell contact-layout">
+          <div class="contact-copy">
+            <p class="eyebrow"><span></span> CONTACT &amp; DIRECTIONS</p>
+            <h2 id="contact-title">Talk to the<br><em>college office.</em></h2>
+            <p>For the latest admission notices, examination schedules, and fee information, use the official college contacts.</p>
+            <div class="contact-cards">
+              <a class="contact-card" href="tel:+911681249580"><span class="contact-card-icon" aria-hidden="true">☎</span><span><small>PHONE</small><strong>01681-249580</strong></span><span class="contact-card-arrow" aria-hidden="true">↗</span></a>
+              <a class="contact-card" href="mailto:gc_jind@yahoo.co.in"><span class="contact-card-icon" aria-hidden="true">✉</span><span><small>EMAIL</small><strong>gc_jind@yahoo.co.in</strong></span><span class="contact-card-arrow" aria-hidden="true">↗</span></a>
+              <a class="contact-card" href="https://maps.google.com/?q=Government+PG+College+Gohana+Road+Jind+Haryana+126102" target="_blank" rel="noopener noreferrer"><span class="contact-card-icon" aria-hidden="true">⌖</span><span><small>ADDRESS</small><strong>Gohana Road, Housing Board Colony, Shiv Colony, Jind, Haryana 126102</strong></span><span class="contact-card-arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <p class="contact-source">Phone, email, and location: <a href="https://jind.gov.in/public-utility/govt-pg-college/" target="_blank" rel="noopener noreferrer">Jind district administration ↗</a>.</p>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-heading"><span class="form-kicker">STUDENT ENQUIRY</span><h3>What do you need help with?</h3><p>This demo validates your request. It is not forwarded to the college or stored.</p></div>
+            <div class="field"><label for="contact-topic">Helpdesk type</label><select id="contact-topic" name="topic" required><option value="">Choose a helpdesk</option><option>Admissions &amp; registration</option><option>Courses &amp; departments</option><option>Fees &amp; scholarships</option><option>Examinations &amp; results</option><option>Certificates &amp; documents</option><option>Faculty &amp; departments</option><option>Campus facilities &amp; student life</option><option>General enquiry</option></select><span class="field-error" id="topic-error"></span></div>
+            <div class="form-row"><div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" maxlength="80" placeholder="Your name" required><span class="field-error" id="name-error"></span></div><div class="field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required><span class="field-error" id="email-error"></span></div></div>
+            <div class="field"><label for="contact-message">Your question</label><textarea id="contact-message" name="message" rows="3" maxlength="400" placeholder="Tell us what you need help with..." required></textarea><span class="field-error" id="message-error"></span></div>
+            <div class="form-actions"><span class="privacy-note">Not forwarded or stored.</span><button class="button button-primary form-submit" type="submit">Check enquiry <span aria-hidden="true">→</span></button></div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-shell footer-inner"><a class="footer-brand" href="#home"><img src="static/images/college-logo.png" alt="" width="42" height="40"><span>Government P.G. College, Jind</span></a><p>Knowledge, opportunity, and student support.</p><div class="footer-links"><a href="tel:+911681249580">01681-249580</a><a href="mailto:gc_jind@yahoo.co.in">Email</a><a href="#home">Back to top ↑</a></div></div>
+      <div class="developer-credit">Developed By <span class="credit-heart" aria-label="love">💗</span> <strong>Vansh Attri</strong></div>
+    </footer>
+  </body>
+</html>
